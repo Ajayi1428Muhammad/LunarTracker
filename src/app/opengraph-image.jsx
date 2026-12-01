@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getDate } from "@/lib/date";
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"; 
 
 export const size = {
   width: 1200,
@@ -10,6 +12,12 @@ export const contentType = "image/png";
 export const alt = "Lunar Tracker Hijri date";
 
 export default async function Image() {
+    const arabicFont = await readFile(
+      join(
+        process.cwd(),
+        "src/app/fonts/NotoNaskhArabic-VariableFont_wght.ttf",
+      ),
+    );
   const { gregorian, hijri } = getDate();
 
   return new ImageResponse(
@@ -52,7 +60,15 @@ export default async function Image() {
             backgroundColor: "rgba(255, 255, 255, 0.1)",
           }}
         >
-          <div style={{ display: "flex", fontSize: 28, fontWeight: 700 }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 28,
+              fontWeight: 700,
+              fontFamily: "Noto Naskh Arabic",
+              direction: "rtl",
+            }}
+          >
             {hijri.arDayOfWeek}
           </div>
           <div
@@ -102,6 +118,16 @@ export default async function Image() {
         </div>
       </div>
     </div>,
-    size,
+    {
+      ...size,
+      fonts: [
+        {
+          name: "Noto Naskh Arabic",
+          data: arabicFont,
+          weight: 400,
+          style: "normal",
+        },
+      ],
+    },
   );
 }

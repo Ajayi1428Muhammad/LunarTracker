@@ -28,7 +28,7 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadaBase: new URL("https://lunartracker-ng.vercel.app"),
+  metadataBase: new URL("https://lunartracker-ng.vercel.app"),
   title: "Lunar Tracker",
   description: "Track Moon according to Local Update",
   appleWebApp: {

@@ -109,7 +109,7 @@ const DateView = ({ gregorian, hijri }) => {
         <div className="flex flex-col justify-center items-center bg-black/10 p-4 border rounded-xl border-white/20">
           {/* DateHead */}
           <div className="bg-white/10 p-8 rounded-xl mb-3">
-            <div className="text-sm md:textlg font-bold font-notonaskh flex justify-center">
+            <div className="text-lg md:textlg font-bold font-notonaskh flex justify-center">
               {hijri.arDayOfWeek}
             </div>
             <div className="-mx-6 h-px bg-linear-to-r from-transparent via-white/50 to-transparent my-4 " />
@@ -193,8 +193,8 @@ const DateView = ({ gregorian, hijri }) => {
                       Today's date is{" "}
                       <span className="font-bold font-moderno">
                         {" "}
-                        {gregorian.enDayOfWeek}, {gregorian.gregorianDate.day}
-                        th of {gregorian.gregorianDate.monthName}{" "}
+                        {gregorian.enDayOfWeek}, {gregorian.gregorianDate.day}{" "}
+                        of {gregorian.gregorianDate.monthName}{" "}
                         {gregorian.gregorianDate.year}CE
                       </span>
                     </p>
@@ -217,7 +217,7 @@ const DateView = ({ gregorian, hijri }) => {
                       <span className="font-bold font-moderno uppercase">
                         {gregorian.enDayOfWeek}, {hijri.hijriDay} {hijri.month}{" "}
                         {hijri.year}AH in correspondent to{" "}
-                        {gregorian.enDayOfWeek}, {gregorian.gregorianDate.day}th
+                        {gregorian.enDayOfWeek}, {gregorian.gregorianDate.day}{" "}
                         of {gregorian.gregorianDate.monthName}{" "}
                         {gregorian.gregorianDate.year}
                         CE
