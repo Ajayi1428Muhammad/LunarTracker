@@ -19,10 +19,18 @@ const museoModerno = MuseoModerno({
   subsets: ["latin"],
 });
 
+export const viewport = {
+  themeColor: "#000000",
+};
+
 export const metadata = {
   metadatBase: new URL("https://lunartracker-ng.vercel.app"),
   title: "Lunar Tracker",
   description: "Track Moon according to Local Update",
+  appleWebApp: {
+    title: "Lunar Tracker",
+    statusBarStyle: "black-translucent",
+  },
   openGraph: {
     title: "Lunar Tracker",
     description:
