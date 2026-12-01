@@ -1,13 +1,17 @@
-import { Geist, Geist_Mono, MuseoModerno } from "next/font/google";
+import { Geist, Geist_Mono, MuseoModerno, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/app/components/Navbar";
 import { Analytics } from "@vercel/analytics/next";
-import { title } from "motion/react-client";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
+
+const notoNaskh = Noto_Naskh_Arabic({
+  variable: "--font-noto-naskh",
+  subsets: ["arabic"]
+})
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -24,7 +28,7 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadatBase: new URL("https://lunartracker-ng.vercel.app"),
+  metadaBase: new URL("https://lunartracker-ng.vercel.app"),
   title: "Lunar Tracker",
   description: "Track Moon according to Local Update",
   appleWebApp: {
@@ -37,14 +41,6 @@ export const metadata = {
       "Track 30-day Hijri calendar grids and integrate native lunar date tracking APIs into your apps.",
     url: "https://lunartracker-ng.vercel.app",
     siteName: "LunarTracker",
-    images: [
-      {
-        url: "https://lunartracker-ng.vercel.app/og-image.png", 
-        width: 1200,
-        height: 630,
-        alt: "LunarTracker Preview Card",
-      },
-    ],
     locale: "en_NG",
     type: "website",
   },
@@ -54,7 +50,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${museoModerno.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${notoNaskh.variable} ${geistMono.variable} ${museoModerno.variable} h-full antialiased`}
     >
       <body className="min-h-full flex overflow-y-auto scrollbar-none overflow-x-hidden ">
         <Navbar />

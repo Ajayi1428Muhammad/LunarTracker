@@ -109,11 +109,13 @@ const DateView = ({ gregorian, hijri }) => {
         <div className="flex flex-col justify-center items-center bg-black/10 p-4 border rounded-xl border-white/20">
           {/* DateHead */}
           <div className="bg-white/10 p-8 rounded-xl mb-3">
-            <div className="text-sm md:textlg font-bold flex justify-center">
+            <div className="text-sm md:textlg font-bold font-notonaskh flex justify-center">
               {hijri.arDayOfWeek}
             </div>
             <div className="-mx-6 h-px bg-linear-to-r from-transparent via-white/50 to-transparent my-4 " />
-            <h1 className="md:text-9xl text-4xl flex justify-center">{hijri.hijriDay}</h1>
+            <h1 className="md:text-9xl text-4xl flex justify-center">
+              {hijri.hijriDay}
+            </h1>
           </div>
           {/* DateView */}
           <div className="w-[calc(100%-2rem)]  mx-auto">
