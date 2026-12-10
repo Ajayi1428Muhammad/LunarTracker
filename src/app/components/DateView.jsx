@@ -178,7 +178,14 @@ const DateView = ({ gregorian, hijri }) => {
                 )}
                 {view === "gregorian" && (
                   <div className="relative bg-white/10 p-12 rounded-xl border border-white/15 backdrop-blur-3xl">
-                    <div className="fixed top-4 right-4">
+                    <div className="fixed top-4 right-4 flex gap-2">
+                      <div>
+                        <ShareIcon
+                          className="w-4 h-4 cursor-pointer"
+                          onClick={handleShare}
+                          title="Share"
+                        />
+                      </div>
                       {copied ? (
                         <CheckIcon className="w-4 h-4" />
                       ) : (
@@ -202,7 +209,14 @@ const DateView = ({ gregorian, hijri }) => {
                 )}
                 {view === "both" && (
                   <div className="relative bg-white/10 p-12 rounded-xl border border-white/15 backdrop-blur-3xl">
-                    <div className="fixed top-4 right-4">
+                    <div className="fixed top-4 right-4 flex gap-2">
+                      <div>
+                        <ShareIcon
+                          className="w-4 h-4 cursor-pointer"
+                          onClick={handleShare}
+                          title="Share"
+                        />
+                      </div>
                       {copied ? (
                         <CheckIcon className="w-4 h-4" />
                       ) : (

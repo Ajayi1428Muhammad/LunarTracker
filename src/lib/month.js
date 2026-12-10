@@ -23,5 +23,5 @@ export const DAYS_OF_WEEK = [
   { en: "Saturday", ar: "السبت" }
 ];
 export const MONTHSTART = [
-    { month: 6, year: 1448, startDate: "2026-11-11", source: 'NMSC' }
+    { month: 7, year: 1448, startDate: "2026-12-11", source: 'NMSC' }
 ]
