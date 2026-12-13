@@ -1,24 +1,62 @@
 "use client";
 import { useState, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   CalendarDaysIcon,
   MoonIcon,
   ClipboardIcon,
   CheckIcon,
   ShareIcon,
-  CameraIcon
+  CameraIcon,
 } from "@heroicons/react/24/outline";
 import { toBlob } from "html-to-image";
 
 const pill =
   "flex-1 min-w-0 rounded-3xl border-t border-white/40 bg-white/10 px-2 py-2 text-center text-xs sm:text-sm font-medium shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] transition-all duration-300 ease-in-out hover:bg-white/20 focus:outline-none sm:px-3 lg:px-5 flex items-center justify-center gap-2 shrink-0";
 
+const ShareButton = ({ highlighted, onClick }) => (
+  <button
+    aria-label="Share"
+    className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-transparent hover:bg-white/10"
+    onClick={onClick}
+    title="Share"
+    type="button"
+  >
+    {highlighted && (
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-1 animate-pulse rounded-md border-2 border-white motion-reduce:animate-none"
+      />
+    )}
+    <ShareIcon aria-hidden="true" className="relative z-10 h-4 w-4" />
+  </button>
+);
+
+const CopyButton = ({ copied, onClick }) => (
+  <button
+    aria-label={copied ? "Copied" : "Copy to clipboard"}
+    className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-md hover:bg-white/10"
+    onClick={onClick}
+    title={copied ? "Copied" : "Copy to clipboard"}
+    type="button"
+  >
+    {copied ? (
+      <CheckIcon aria-hidden="true" className="h-4 w-4" />
+    ) : (
+      <ClipboardIcon aria-hidden="true" className="h-4 w-4" />
+    )}
+  </button>
+);
+
 const DateView = ({ gregorian, hijri }) => {
   const [view, setView] = useState("hijri");
   const [copied, setCopied] = useState(false);
   const [copyingShot, setCopyingShot] = useState(false);
   const [copiedShot, setCopiedShot] = useState(false);
-  
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const highlightShare = searchParams.get("share") === "today";
+
   const cardRef = useRef(null);
   const dateTextRef = useRef(null);
   const siteUrl = "https://lunartracker-ng.vercel.app";
@@ -32,7 +70,7 @@ const DateView = ({ gregorian, hijri }) => {
     try {
       const blob = await toBlob(cardRef.current, {
         cacheBust: true,
-        pixelRatio: 1, 
+        pixelRatio: 1,
       });
 
       if (!blob) throw new Error("Blob generation failed");
@@ -53,11 +91,11 @@ const DateView = ({ gregorian, hijri }) => {
   const getText = () => {
     const visibleText = dateTextRef.current.innerText;
     return `${visibleText} \n\n ©️ ${siteName} (${siteUrl})`;
-  }
+  };
   const getShareText = () => {
     const visibleText = dateTextRef.current.innerText;
     return `${visibleText} \n\n ©️ ${siteName} \n`;
-  }
+  };
 
   const handleCopy = () => {
     navigator.clipboard.writeText(getText());
@@ -68,20 +106,26 @@ const DateView = ({ gregorian, hijri }) => {
   };
 
   const handleShare = async () => {
-    if(navigator.share) {
-      try {
+    try {
+      if (navigator.share) {
         await navigator.share({
           title: siteName,
           text: getShareText(),
-          url: siteUrl
-        })
-      } catch (error) {
+          url: siteUrl,
+        });
+      } else {
+        handleCopy();
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
         console.error("error sharing:", error);
       }
-    } else {
-      handleCopy();
+    } finally {
+      if (highlightShare) {
+        router.replace("/", { scroll: false });
+      }
     }
-  }
+  };
   return (
     <div className="mb-2">
       <div className="flex justify-end mr-2 mb-2">
@@ -147,28 +191,15 @@ const DateView = ({ gregorian, hijri }) => {
                 </div>
                 {view === "hijri" && (
                   <div className="relative bg-white/10 p-12 rounded-xl border border-white/15 backdrop-blur-3xl">
-                    <div className="fixed top-4 right-4 flex gap-2">
-                      <div>
-                        <ShareIcon
-                          className="w-4 h-4 cursor-pointer"
-                          onClick={handleShare}
-                          title="Share"
-                        />
-                      </div>
-                      <div className=" transition-all ease-in-out">
-                        {copied ? (
-                          <CheckIcon className="w-4 h-4" />
-                        ) : (
-                          <ClipboardIcon
-                            className="w-4 h-4 cursor-pointer"
-                            onClick={handleCopy}
-                            title="Copy to clipboard"
-                          />
-                        )}
-                      </div>
+                    <div className="fixed top-4 right-4 flex items-center gap-2">
+                      <ShareButton
+                        highlighted={highlightShare}
+                        onClick={handleShare}
+                      />
+                      <CopyButton copied={copied} onClick={handleCopy} />
                     </div>
                     <p ref={dateTextRef}>
-                      Today's date is{" "}
+                      Today&apos;s date is{" "}
                       <span className="font-bold font-moderno">
                         {gregorian.enDayOfWeek}, {hijri.hijriDay} {hijri.month}{" "}
                         {hijri.year}AH
@@ -178,26 +209,16 @@ const DateView = ({ gregorian, hijri }) => {
                 )}
                 {view === "gregorian" && (
                   <div className="relative bg-white/10 p-12 rounded-xl border border-white/15 backdrop-blur-3xl">
-                    <div className="fixed top-4 right-4 flex gap-2">
-                      <div>
-                        <ShareIcon
-                          className="w-4 h-4 cursor-pointer"
-                          onClick={handleShare}
-                          title="Share"
-                        />
-                      </div>
-                      {copied ? (
-                        <CheckIcon className="w-4 h-4" />
-                      ) : (
-                        <ClipboardIcon
-                          className="w-4 h-4 cursor-pointer"
-                          onClick={handleCopy}
-                        />
-                      )}
+                    <div className="fixed top-4 right-4 flex items-center gap-2">
+                      <ShareButton
+                        highlighted={highlightShare}
+                        onClick={handleShare}
+                      />
+                      <CopyButton copied={copied} onClick={handleCopy} />
                     </div>
                     <p ref={dateTextRef}></p>
                     <p ref={dateTextRef}>
-                      Today's date is{" "}
+                      Today&apos;s date is{" "}
                       <span className="font-bold font-moderno">
                         {" "}
                         {gregorian.enDayOfWeek}, {gregorian.gregorianDate.day}{" "}
@@ -209,25 +230,15 @@ const DateView = ({ gregorian, hijri }) => {
                 )}
                 {view === "both" && (
                   <div className="relative bg-white/10 p-12 rounded-xl border border-white/15 backdrop-blur-3xl">
-                    <div className="fixed top-4 right-4 flex gap-2">
-                      <div>
-                        <ShareIcon
-                          className="w-4 h-4 cursor-pointer"
-                          onClick={handleShare}
-                          title="Share"
-                        />
-                      </div>
-                      {copied ? (
-                        <CheckIcon className="w-4 h-4" />
-                      ) : (
-                        <ClipboardIcon
-                          className="w-4 h-4 cursor-pointer"
-                          onClick={handleCopy}
-                        />
-                      )}
+                    <div className="fixed top-4 right-4 flex items-center gap-2">
+                      <ShareButton
+                        highlighted={highlightShare}
+                        onClick={handleShare}
+                      />
+                      <CopyButton copied={copied} onClick={handleCopy} />
                     </div>
                     <p ref={dateTextRef}>
-                      Today's date is{" "}
+                      Today&apos;s date is{" "}
                       <span className="font-bold font-moderno uppercase">
                         {gregorian.enDayOfWeek}, {hijri.hijriDay} {hijri.month}{" "}
                         {hijri.year}AH in correspondent to{" "}

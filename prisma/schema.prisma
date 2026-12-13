@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model PushSubscription {
+  id          String           @id @default(cuid())
+  isActive    Boolean          @default(true) @map("isActve")
+  //Web Push format
+  endpoint    String           @unique
+  p256dh      String           @map("p265dh")
+  auth        String
+  //Timestamps
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  timeZone    String           @default("Africa/Lagos")
+  //Custom notifications
+  preferences SubscriptionPreference[]
+  snoozedNotifications SnoozedNotification[]
+}
+model SubscriptionPreference{
+  id                      String              @id @default(cuid())
+  eventKey                String
+  enabled                 Boolean
+  lastSentKey             String?
+
+  subscriptionId          String
+  subscription            PushSubscription    @relation(fields:[subscriptionId], references: [id], onDelete: Cascade)
+
+  @@unique([subscriptionId, eventKey])
+  @@index([eventKey, enabled])
+}
+
+model SnoozedNotification {
+  id             String           @id @default(cuid())
+  subscriptionId String
+  sendAt         DateTime
+  payload        Json
+  createdAt      DateTime         @default(now())
+  subscription   PushSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([sendAt])
+}
