@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendPushToDevice } from "@/lib/sendPush";
-import { MONTHS, MONTHSTART } from "@/lib/month";
+import { getDate } from "@/lib/date";
 
 // Helper: get current date & hour in Nigeria (WAT = Africa/Lagos)
 function getLagosTimeParts() {
@@ -22,14 +22,9 @@ function getLagosTimeParts() {
   };
 }
 
-// Helper: calculate current Hijri day/month/year from src/lib/month.js
 function getCurrentHijriSummary() {
-  const start = new Date(`${MONTHSTART.startDate}T00:00:00Z`);
-  const now = new Date();
-  const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-  const hijriDay = Math.max(1, diffDays + 1);
-  const monthName = MONTHS[MONTHSTART.month] || "Hijri Month";
-  return `${hijriDay} ${monthName} ${MONTHSTART.year} AH`;
+  const { hijri } = getDate();
+  return `${hijri.hijriDay} ${hijri.month} ${hijri.year} AH`;
 }
 
 export async function GET(request) {
@@ -44,7 +39,7 @@ export async function GET(request) {
 
   const appUrl =
     process.env.NEXT_PUBLIC_APP_URL ||
-    "https://your-actual-vercel-domain.vercel.app";
+    "https://lunartracker-ng.vercel.app";
 
   // 2. Process any due 30-minute snoozes first
   const dueSnoozes = await prisma.snoozedNotification.findMany({
