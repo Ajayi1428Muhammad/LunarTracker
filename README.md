@@ -27,9 +27,9 @@ Lunar Tracker treats the **officially declared month start** as its source of tr
 | Hijri date counted from the declared month start | ✅ Available |
 | Month calendar showing Hijri and Gregorian days( spanning across two months ) side by side | ✅ Available |
 | JSON API (`/api/date`) | ✅ Available |
-| Shareable announcement OG( open graph ) for WhatsApp Status | 📅 Coming up |
-| Telegram automation and web notifications | 📅 Coming up |
- 
+| Shareable announcement OG( open graph ) for WhatsApp Status | ✅ Available |
+| web notifications with custom cards | ✅ Available |
+| Telegram automation | 📅 Coming up |
 <details>
 <summary>Example API response</summary>
 ```json
